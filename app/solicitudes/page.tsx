@@ -7,8 +7,6 @@ import { db } from '@/db'
 import { comentarios, historialEstados } from '@/db/schema'
 import { crearSolicitud, cambiarEstado, agregarComentario } from './actions'
 
-export const dynamic = "force-dynamic";
-
 const ESTADOS = [
   { valor: 'pendiente', etiqueta: 'Pendiente', clase: 'pendiente' },
   { valor: 'en revisión', etiqueta: 'En revisión', clase: 'revision' },
