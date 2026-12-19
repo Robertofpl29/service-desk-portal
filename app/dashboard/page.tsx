@@ -23,6 +23,34 @@ async function Contenido() {
   )
 }
 
+async function RespuestaGo() {
+  const { getToken } = await auth()
+  const token = await getToken()
+  const base = process.env.API_URL ?? 'http://localhost:8080'
+
+  try {
+    const res = await fetch(`${base}/me`, {
+      headers: { Authorization: `Bearer ${token}` },
+      cache: 'no-store',
+    })
+    const datos = await res.json()
+    return (
+      <section className="tarjeta" style={{ marginTop: 24 }}>
+        <p className="suave" style={{ marginTop: 0 }}>
+          Lo que la API en Go leyó de tu sesión (estado {res.status}):
+        </p>
+        <pre style={{ margin: 0, overflow: 'auto' }}>{JSON.stringify(datos, null, 2)}</pre>
+      </section>
+    )
+  } catch {
+    return (
+      <div className="vacio" style={{ marginTop: 24 }}>
+        La API en Go no responde. Enciéndela con <code>go run .</code> dentro de la carpeta api.
+      </div>
+    )
+  }
+}
+
 export default function Dashboard() {
   return (
     <>
@@ -31,6 +59,7 @@ export default function Dashboard() {
         <h1 className="titulo" style={{ marginBottom: 24 }}>Mi cuenta</h1>
         <Suspense fallback={<p className="suave">Cargando...</p>}>
           <Contenido />
+          <RespuestaGo />
         </Suspense>
       </main>
     </>

@@ -76,6 +76,60 @@ a { color: inherit; }
 .campo:focus { border-color: var(--acento); outline: none; box-shadow: 0 0 0 3px rgba(14, 90, 82, 0.2); }
 textarea.campo { min-height: 110px; resize: vertical; }
 
+/* Barra de filtros horizontal */
+.filtros-barra {
+  display: grid;
+  grid-template-columns: minmax(150px, 1.5fr) repeat(3, minmax(115px, 1fr)) auto;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 10px;
+  padding: 10px;
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-radius: 10px;
+}
+.filtros-barra .campo {
+  height: 38px;
+  padding: 0 10px;
+  font-size: 0.86rem;
+}
+.filtros-acciones {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.filtros-barra .boton-mini {
+  height: 38px;
+  padding: 0 12px;
+  background: var(--acento);
+  color: #fff;
+  border-color: var(--acento);
+  white-space: nowrap;
+}
+.filtros-barra .boton-mini:hover:not(:disabled) {
+  background: var(--acento-oscuro);
+  border-color: var(--acento-oscuro);
+}
+.filtros-limpiar {
+  height: 38px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--tinta-suave);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.filtros-limpiar:hover { color: var(--tinta); }
+
+@media (max-width: 1024px) {
+  .filtros-barra { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .filtros-barra { grid-template-columns: 1fr; }
+}
+
 /* Fichas y sellos */
 .lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .ficha {
@@ -100,6 +154,28 @@ textarea.campo { min-height: 110px; resize: vertical; }
 .sello-pendiente { color: var(--pendiente); }
 .sello-revision { color: var(--revision); }
 .sello-resuelta { color: var(--resuelta); }
+
+/* Etiquetas de categoría / prioridad, historial y comentarios */
+.etiquetas-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; font-size: 0.8rem; font-weight: 700; }
+.bloque-detalle {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--linea);
+  font-size: 0.85rem;
+}
+.lista-comentarios {
+  list-style: none;
+  margin: 6px 0 8px;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.comentario-item {
+  background: var(--fondo);
+  border: 1px solid var(--linea);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
 
 .vacio {
   border: 1.5px dashed var(--linea); border-radius: 10px; padding: 28px;
