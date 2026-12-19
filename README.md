@@ -2,7 +2,6 @@
 
 A request and paperwork portal for multiple organizations. Each organization manages its own requests and only sees its own data. Within each one, administrators update the status of each request.
 
-![Requests view](docs/capturas/solicitudes.png)
 
 ## Features
 
