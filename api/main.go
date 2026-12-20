@@ -82,7 +82,7 @@ func main() {
 		puerto = "8080"
 	}
 	log.Printf("API escuchando en http://localhost:%s", puerto)
-	log.Fatal(http.ListenAndServe(":"+puerto, mux))
+	log.Fatal(http.ListenAndServe(":"+puerto, cors(mux)))
 }
 
 func health(w http.ResponseWriter, r *http.Request) {
@@ -241,4 +241,27 @@ func escribirJSON(w http.ResponseWriter, estado int, datos any) {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(estado)
 	_ = json.NewEncoder(w).Encode(datos)
+}
+
+func cors(next http.Handler) http.Handler {
+	permitidos := map[string]bool{"http://localhost:3000": true}
+	for _, o := range strings.Split(os.Getenv("ALLOWED_ORIGINS"), ",") {
+		if o = strings.TrimSpace(o); o != "" {
+			permitidos[o] = true
+		}
+	}
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		origen := r.Header.Get("Origin")
+		if permitidos[origen] {
+			w.Header().Set("Access-Control-Allow-Origin", origen)
+			w.Header().Set("Vary", "Origin")
+			w.Header().Set("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+			w.Header().Set("Access-Control-Allow-Headers", "Authorization, Content-Type")
+		}
+		if r.Method == http.MethodOptions {
+			w.WriteHeader(http.StatusNoContent)
+			return
+		}
+		next.ServeHTTP(w, r)
+	})
 }
